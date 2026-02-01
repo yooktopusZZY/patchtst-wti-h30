@@ -1,0 +1,40 @@
+dataset: wti
+model_name: PatchTST
+variant: with_inv_delta5
+
+seed: 1
+h: 30
+input_size: 252
+max_steps: 1000
+batch_size: 8
+
+# Here we fix to business days for consistent alignment
+freq: B
+
+paths:
+  wti_csv: data/wti.csv
+  inv_csv: data/eia_inventory.csv
+  out_dir: outputs/csv/inventory
+
+features:
+  # inv_scaled = inv / inv_scale_div
+  inv_scale_div: 1000000.0
+  lag_k: 5
+  # These names must match engineered columns in main.py
+  use_exogs:
+    - inv_scaled
+    - inv_delta5
+
+preprocess:
+  winsor_q_low: 0.01
+  winsor_q_high: 0.99
+
+loss:
+  name: huber
+  delta: 2.0
+
+learning_rate: 0.0005
+
+optimizer:
+  name: adamw
+  weight_decay: 0.0001

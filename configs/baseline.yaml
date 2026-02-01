@@ -1,0 +1,16 @@
+dataset: wti
+model_name: PatchTST
+variant: baseline
+
+seed: 1
+h: 30
+input_size: 30
+max_steps: 250
+batch_size: 8
+
+# freq: "auto" will infer from WTI dates; often returns "B" for business days
+freq: B
+
+paths:
+  wti_csv: data/wti.csv
+  out_dir: outputs/csv/baseline/PatchTST

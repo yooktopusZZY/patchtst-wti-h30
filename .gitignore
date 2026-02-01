@@ -1,0 +1,41 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- Logs / Outputs ----
+lightning_logs/
+outputs/
+
+
+# Ignore large archives only
+data/*.zip
+data/*.gz
+data/*.parquet
+
+
+# ---- Model checkpoints / artifacts ----
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+
+# ---- Misc ----
+*.log
+*.tmp
+*.bak

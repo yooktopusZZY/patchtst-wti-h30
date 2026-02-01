@@ -1,0 +1,24 @@
+# =========================
+# PatchTST WTI Forecasting
+# =========================
+# Reproducibility note:
+# - Target: Windows + CPU-only training
+# - PyTorch is pinned to the exact CPU build used by the author
+
+# --- Core stack (pinned to reported versions) ---
+numpy==2.2.6
+pandas==2.3.3
+pytorch-lightning==2.6.0
+
+# --- PyTorch  ---
+torch==2.7.1+cpu
+
+# --- Forecasting library---
+# NOTE: You must pin this to your installed version:
+# To find it, run:
+# >>> import neuralforecast
+# >>> neuralforecast.__version__
+neuralforecast==<3.1.4>
+
+# --- Data fetching ---
+requests>=2.31,<3.0
